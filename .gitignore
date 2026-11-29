@@ -1,0 +1,16 @@
+# 构建产物
+/.build
+/xtool
+/.swiftpm
+/.bsp
+
+# Xcode
+xcuserdata/
+DerivedData/
+
+# 系统
+.DS_Store
+
+# 凭据
+.netrc
+*.pem
