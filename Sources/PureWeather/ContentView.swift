@@ -124,8 +124,6 @@ struct ContentView: View {
     // MARK: - 天气页
 
     private func weatherContent(_ bundle: WeatherBundle) -> some View {
-        let advice = LocalAdvisor.advice(for: bundle)
-
         return ScrollView {
             VStack(spacing: Theme.cardSpacing) {
                 HeroHeader(bundle: bundle)
@@ -133,12 +131,6 @@ struct ContentView: View {
                 if let firstAlert = bundle.alerts.first {
                     AlertBanner(alert: firstAlert, extraCount: bundle.alerts.count - 1)
                 }
-
-                AISummaryBar(
-                    headline: advice.headline,
-                    advice: advice.advice,
-                    conditionSymbol: bundle.current.condition.symbol(isDay: bundle.current.isDay)
-                )
 
                 SectionHeader(title: "现在")
                 if let minutely = bundle.minutely {
